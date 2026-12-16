@@ -21,10 +21,7 @@ import {
   Shield,
   Clock,
   ChevronDown,
-  Star,
   CheckCircle2,
-  X,
-  Search,
   Bell,
 } from "lucide-react"
 
@@ -229,7 +226,7 @@ export default function LoginPage() {
               </div>
               <CardTitle className="text-2xl">Welcome to Parently</CardTitle>
               <CardDescription className="text-base">
-                Join thousands of parents who start their day calm.
+                A calmer way to keep up with school and childcare.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
@@ -290,7 +287,7 @@ export default function LoginPage() {
           <div className="text-center mb-12">
             <Badge variant="outline" className="mb-4 text-xs">How it works</Badge>
             <h2 className="text-3xl font-bold tracking-tight mb-3">Set up in under 2 minutes</h2>
-            <p className="text-muted-foreground text-lg">No third-party accounts. No complicated setup.</p>
+            <p className="text-muted-foreground text-lg">Connect your Google account to get started during the invite-only beta.</p>
           </div>
           <div className="grid gap-8 sm:grid-cols-3">
             {[
@@ -298,7 +295,7 @@ export default function LoginPage() {
                 step: "1",
                 emoji: "📧",
                 title: "Connect Gmail",
-                desc: "Sign in with your Google account and grant read-only Gmail access. Parently never stores your emails.",
+                desc: "Sign in with your Google account and grant read-only Gmail access. Review the privacy policy before granting access.",
               },
               {
                 step: "2",
@@ -331,7 +328,7 @@ export default function LoginPage() {
           <div className="mt-12 rounded-xl border border-primary/10 bg-primary/5 p-5 text-center">
             <p className="text-sm text-muted-foreground">
               <span className="text-lg mr-1">🧠</span>
-              <strong className="text-foreground">Smart email parsing:</strong> Parently automatically detects and extracts school info from <strong>ClassDojo</strong>, <strong>Brightwheel</strong>, <strong>Skyward</strong>, and <strong>Kumon</strong> emails — combined with your school&apos;s public district calendar, website, and other feeds.
+              <strong className="text-foreground">Smart email parsing:</strong> Parently can use school-related emails from <strong>ClassDojo</strong>, <strong>Brightwheel</strong>, <strong>Skyward</strong>, and <strong>Kumon</strong> when they arrive in your connected inbox. App-only messages may not appear; check the original app for important updates.
             </p>
           </div>
         </div>
@@ -360,7 +357,7 @@ export default function LoginPage() {
               {
                 icon: "🔍",
                 title: "Search digest history",
-                desc: "Instantly find any email, event, or announcement from past digests by keyword or child.",
+                desc: "Search past digests by keyword or child to find previously captured updates.",
               },
               {
                 icon: "🎯",
@@ -375,7 +372,7 @@ export default function LoginPage() {
               {
                 icon: "🔔",
                 title: "Urgent alerts",
-                desc: "Get notified immediately when something truly needs your attention — permission slips, school closures.",
+                desc: "Review flagged action items such as permission slips and school closures. Keep official school alerts enabled.",
               },
             ].map((feature) => (
               <div
@@ -393,53 +390,28 @@ export default function LoginPage() {
         </div>
       </section>
 
-      {/* Testimonials / Social proof */}
-      <section className="border-t border-border/50 bg-card/50 py-20 px-4">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <Badge variant="outline" className="mb-4 text-xs">What parents say</Badge>
-            <h2 className="text-3xl font-bold tracking-tight mb-3">Parents love having one place for everything</h2>
+      {/* Parent resource guides — public, no account needed */}
+      <section className="border-t border-border/50 bg-card/50 py-16 px-4">
+        <div className="mx-auto max-w-5xl space-y-8">
+          <div className="text-center space-y-3">
+            <Badge variant="outline">Parent resource center</Badge>
+            <h2 className="text-3xl font-bold tracking-tight">Bring school and daycare updates together</h2>
+            <p className="text-muted-foreground">Start with these official guides. No school-app password needed.</p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {[
-              {
-                quote: "I used to dread Monday mornings because I&apos;d forgotten something from school emails over the weekend. Now I just check my Parently digest with my coffee.",
-                name: "Sarah M.",
-                role: "Mom of 2, Austin TX",
-                stars: 5,
-              },
-              {
-                quote: "My kids go to different schools. Keeping track of both was a nightmare. Parently organizes everything by child automatically — it&apos;s exactly what I needed.",
-                name: "James K.",
-                role: "Dad of 3, Chicago IL",
-                stars: 5,
-              },
-              {
-                quote: "The permission slip reminder saved me twice already. I had no idea the AI could pull that kind of detail out of a newsletter PDF.",
-                name: "Priya R.",
-                role: "Mom of 1, Seattle WA",
-                stars: 5,
-              },
-            ].map((t, idx) => (
-              <div key={idx} className="rounded-xl border border-border/60 bg-card p-5 space-y-4">
-                <div className="flex gap-0.5">
-                  {Array.from({ length: t.stars }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed italic">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div>
-                  <p className="text-sm font-semibold">{t.name}</p>
-                  <p className="text-xs text-muted-foreground">{t.role}</p>
-                </div>
-              </div>
+              { title: "Brightwheel", desc: "Enable daily report emails to receive parent-visible activity updates in your inbox.", href: "https://help.mybrightwheel.com/en/articles/5243986-subscribe-for-daily-updates-on-your-child-s-activities", label: "Enable daily reports" },
+              { title: "ClassDojo", desc: "Review your notification settings. Some messages may be available only in the app.", href: "https://help.classdojo.com/hc/en-us/articles/360050778411-Notifications-and-Your-Parent-Account", label: "Manage notifications" },
+              { title: "ClassDojo message history", desc: "Use the official parent export when you need a record of teacher conversations.", href: "https://help.classdojo.com/hc/en-us/articles/4410705304845-Download-and-Print-Message-History", label: "Export messages" },
+            ].map((guide) => (
+              <article key={guide.title} className="rounded-xl border border-border/60 bg-card p-6 flex flex-col gap-3">
+                <h3 className="font-semibold text-lg">{guide.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{guide.desc}</p>
+                <a href={guide.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary underline underline-offset-4">{guide.label}</a>
+              </article>
             ))}
           </div>
-          <p className="text-center text-xs text-muted-foreground mt-6">
-            Testimonials are illustrative. Parently is in active development.
-          </p>
+          <p className="text-center text-sm text-muted-foreground">These are email and export workflows, not direct integrations or live synchronization. Never share your school-app password with Parently.</p>
         </div>
       </section>
 
@@ -519,7 +491,7 @@ export default function LoginPage() {
               },
               {
                 q: "What email platforms does it support?",
-                a: "Gmail. We also auto-discover your school's public calendar and website. Emails from ClassDojo, Brightwheel, Skyward, and Kumon are automatically parsed — no extra setup needed.",
+                a: "Gmail. We also auto-discover your school's public calendar and website. School-related emails from these services may be included when delivered to your connected inbox. Direct app synchronization is not currently available.",
               },
               {
                 q: "Can I search my digest history?",
@@ -531,7 +503,7 @@ export default function LoginPage() {
               },
               {
                 q: "Is my data secure?",
-                a: "We use encrypted connections, never store raw credentials, and your Gmail data is only processed to generate your personal digest. We never sell or share your information.",
+                a: "Parently requests access to connected sources to produce your digest. Review our privacy policy for how information is processed and stored. Always verify important dates and instructions against the original message.",
               },
             ].map((faq, i) => (
               <details key={i} className="group rounded-xl border border-border/60 bg-card">
@@ -553,7 +525,7 @@ export default function LoginPage() {
         <div className="mx-auto max-w-xl space-y-6">
           <h2 className="text-3xl font-bold tracking-tight">Ready to reclaim your mornings?</h2>
           <p className="text-muted-foreground text-lg">
-            Join parents who start their day with a calm 1-minute school brief instead of inbox anxiety.
+            Start with a calm school brief instead of searching through multiple inboxes.
           </p>
           <Button
             className="h-12 px-8 text-base font-semibold gap-2 shadow-lg shadow-primary/20"
