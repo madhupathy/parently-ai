@@ -6,7 +6,7 @@
 
 ---
 
-> **Status: invite-only beta.** Parently uses Google's `gmail.readonly` and `drive.readonly` scopes, which are "restricted" under Google's API policy. The app is in OAuth "testing" mode (≤100 test users) and not yet verified, so signing in shows Google's "unverified app" warning — click **Advanced → Continue** to proceed. To request beta access, email `madhupathy@gmail.com`. See [`docs/security-gmail.md`](docs/security-gmail.md) for why and what the longer-term verification path looks like.
+> **Status: invite-only beta.** Parently uses Google's `gmail.readonly` and `drive.readonly` scopes, which are "restricted" under Google's API policy. The app is in OAuth "testing" mode (≤100 test users) and not yet verified, so signing in shows Google's "unverified app" warning — do not proceed unless you are an authorized beta tester and understand the requested access. To request beta access, email `madhupathy@gmail.com`. See [`docs/security-gmail.md`](docs/security-gmail.md) for why and what the longer-term verification path looks like.
 
 ## The Problem
 
@@ -14,7 +14,7 @@ Your child's school sends emails to five different addresses, posts events on an
 
 ## The Solution
 
-**Parently** pulls every channel together — Gmail, Google Drive, school websites, and public calendars — and turns the noise into a single calm daily digest, grouped by child, delivered at the time you choose.
+**Parently** combines supported, connected sources — Gmail, Google Drive, school websites, and public calendars — and turns the noise into a single calm daily digest, grouped by child, delivered at the time you choose.
 
 ---
 
@@ -253,3 +253,7 @@ parently/
 6. All CI checks (lint, type-check, migration safety, tests) must pass before merge.
 
 Bug reports and feature requests are welcome via GitHub Issues. For security disclosures, email support@parently-ai.com directly.
+
+## December 2026 beta validation
+
+See [the beta validation plan](docs/beta-validation-2026-12.md) for recruitment, measurement and release criteria. The public sample uses fictional data and does not invoke an AI provider. The existing billing and entitlement implementation is not yet the planned free-only model.

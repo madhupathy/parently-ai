@@ -1,18 +1,11 @@
 "use client"
 
 import { signIn } from "next-auth/react"
-import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
 import {
   Mail,
   Apple,
@@ -25,91 +18,10 @@ import {
   Bell,
 } from "lucide-react"
 
-/* ── Sample Digest Modal ──────────────────────────── */
-
-function SampleDigestModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  return (
-    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-w-lg max-h-[80vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <span>☕</span> Sample Daily Digest — Monday, Jan 13
-          </DialogTitle>
-        </DialogHeader>
-        <div className="space-y-3 text-sm mt-2">
-          <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-3 space-y-1">
-            <div className="flex items-center gap-2">
-              <Badge variant="destructive" className="text-xs">🔴 Action Required</Badge>
-              <span className="font-semibold">Emma · Westlake Elementary</span>
-            </div>
-            <p className="font-medium">Permission slip due Friday — Science Museum trip</p>
-            <p className="text-muted-foreground text-xs">
-              Ms. Garcia&apos;s class is visiting the Austin Science Museum on Jan 17. Return signed permission slip
-              with $12 fee by Friday. Contact office@westlake.rrisd.org with questions.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 space-y-1">
-            <div className="flex items-center gap-2">
-              <Badge className="text-xs bg-primary">📅 Event</Badge>
-              <span className="font-semibold">Emma · Westlake Elementary</span>
-            </div>
-            <p className="font-medium">Talent Show auditions — Wednesday 3:30 PM</p>
-            <p className="text-muted-foreground text-xs">
-              Auditions for the Spring Talent Show will be held in the gymnasium on Wednesday.
-              Students must sign up with their homeroom teacher by Tuesday.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-border/50 bg-muted/30 p-3 space-y-1">
-            <div className="flex items-center gap-2">
-              <Badge variant="secondary" className="text-xs">ℹ️ Info</Badge>
-              <span className="font-semibold">Noah · Cedar Ridge Middle</span>
-            </div>
-            <p className="font-medium">Early dismissal Wednesday at 1:00 PM</p>
-            <p className="text-muted-foreground text-xs">
-              Cedar Ridge will have early dismissal this Wednesday for teacher professional development.
-              After-school programs are canceled. Plan alternate pickup arrangements.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-accent/20 bg-accent/5 p-3 space-y-1">
-            <div className="flex items-center gap-2">
-              <Badge variant="outline" className="text-xs border-accent/40 text-accent">📝 Reminder</Badge>
-              <span className="font-semibold">Noah · Cedar Ridge Middle</span>
-            </div>
-            <p className="font-medium">Math olympiad registration closes Jan 20</p>
-            <p className="text-muted-foreground text-xs">
-              Students interested in the district Math Olympiad can register through the school portal.
-              Deadline is January 20th. Contact Mr. Thompson for details.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-border/40 bg-muted/20 p-3 space-y-1">
-            <div className="flex items-center gap-2">
-              <Badge variant="secondary" className="text-xs">📄 Document</Badge>
-              <span className="font-semibold">Emma · Westlake Elementary</span>
-            </div>
-            <p className="font-medium">January Newsletter — Key dates inside</p>
-            <p className="text-muted-foreground text-xs">
-              The January newsletter was shared via Google Drive. Key dates: Jan 20 — No school (MLK Day),
-              Jan 27 — Report cards sent home, Feb 3 — Parent-teacher conferences.
-            </p>
-          </div>
-        </div>
-        <p className="text-xs text-muted-foreground text-center pt-2">
-          This is a realistic example. Your actual digest is generated from your school&apos;s real emails and calendar.
-        </p>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
 /* ── Page ──────────────────────────────────────────── */
 
 export default function LoginPage() {
   const appleEnabled = process.env.NEXT_PUBLIC_APPLE_AUTH_ENABLED === "true"
-  const [showSampleDigest, setShowSampleDigest] = useState(false)
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background via-background to-primary/5 flex flex-col">
@@ -130,9 +42,9 @@ export default function LoginPage() {
                 variant="ghost"
                 size="sm"
                 className="text-muted-foreground hover:text-foreground hidden sm:inline-flex"
-                onClick={() => setShowSampleDigest(true)}
+                asChild
               >
-                See a sample
+                <Link href="/sample">See a sample</Link>
               </Button>
               <Button
                 size="sm"
@@ -158,43 +70,31 @@ export default function LoginPage() {
             <div>
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm text-primary">
                 <Sparkles className="h-4 w-4" />
-                AI-powered school digest
+                Your daily school and daycare brief
               </div>
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-5xl leading-tight">
-                Stop missing important{" "}
+                Less managing.{" "}
                 <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                  school emails
-                </span>{" "}
-                buried in your inbox
+                  More parenting.
+                </span>
               </h1>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground max-w-lg">
-                50 school emails. 3 apps. 1 group chat. Parently turns the chaos into a calm{" "}
-                <strong className="text-foreground">1-minute daily brief</strong> — grouped by child, every morning.
+                See what needs your attention, what is coming up, and what each child needs — in one daily brief from your connected sources.
               </p>
             </div>
 
             {/* CTA */}
-            <div className="flex flex-wrap gap-3">
-              <Button
-                className="h-12 px-6 text-base font-semibold gap-2 shadow-lg shadow-primary/20"
-                size="lg"
-                onClick={() => signIn("google", { callbackUrl: "/dashboard", prompt: "select_account" })}
-              >
-                <Mail className="h-5 w-5" />
-                Start free with Google
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild className="h-12 px-6 text-base font-semibold" size="lg">
+                <Link href="/sample">Explore the free sample</Link>
               </Button>
-              <Button
-                variant="outline"
-                className="h-12 px-6 text-base font-semibold gap-2"
-                size="lg"
-                onClick={() => setShowSampleDigest(true)}
-              >
-                See a sample digest
+              <Button variant="outline" className="h-12 px-6 text-base font-semibold gap-2" size="lg"
+                onClick={() => signIn("google", { callbackUrl: "/dashboard", prompt: "select_account" })}>
+                <Mail className="h-5 w-5" /> Join the Google beta
               </Button>
             </div>
-
-            <p className="text-xs text-muted-foreground">
-              30 free digests. No credit card required.
+            <p className="text-sm text-muted-foreground">
+              The fictional sample needs no account, payment, inbox connection or AI request.
             </p>
 
             {/* Feature pills */}
@@ -286,7 +186,7 @@ export default function LoginPage() {
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-12">
             <Badge variant="outline" className="mb-4 text-xs">How it works</Badge>
-            <h2 className="text-3xl font-bold tracking-tight mb-3">Set up in under 2 minutes</h2>
+            <h2 className="text-3xl font-bold tracking-tight mb-3">How your daily brief works</h2>
             <p className="text-muted-foreground text-lg">Connect your Google account to get started during the invite-only beta.</p>
           </div>
           <div className="grid gap-8 sm:grid-cols-3">
@@ -301,13 +201,13 @@ export default function LoginPage() {
                 step: "2",
                 emoji: "🤖",
                 title: "AI reads school emails",
-                desc: "Our AI scans for school emails, calendars, PDFs, and announcements — filtering out everything that isn't school-related.",
+                desc: "Parently looks for relevant school updates in connected sources. Some messages may be missed; keep official alerts enabled.",
               },
               {
                 step: "3",
                 emoji: "☕",
                 title: "Get your daily digest",
-                desc: "Every morning you receive a calm 1-minute brief with events, action items, and announcements grouped by child.",
+                desc: "Review events, action items and announcements grouped by child. Confirm important details in the original message.",
               },
             ].map((item) => (
               <div key={item.step} className="relative text-center space-y-4">
@@ -556,7 +456,6 @@ export default function LoginPage() {
         </div>
       </footer>
 
-      <SampleDigestModal open={showSampleDigest} onClose={() => setShowSampleDigest(false)} />
     </div>
   )
 }
