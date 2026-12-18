@@ -27,3 +27,13 @@ Count only opt-in adult beta participants. Aggregate sample views, onboarding st
 - https://www.reddit.com/r/Parenting/comments/1rge5hi/anyone_else_struggling_at_keeping_up_with_the/ — February 27, 2026: notification overload and an existing Claude workaround; anecdotal evidence.
 - https://help.mybrightwheel.com/en/articles/5243986-subscribe-for-daily-updates-on-your-child-s-activities — reports exclude messages and paperwork; missing checkout may prevent delivery.
 - https://developers.google.com/workspace/gmail/api/auth/scopes — restricted scopes and security assessment requirements; public rollout remains gated.
+
+
+## Dec 18 sample handoff (not yet released)
+Direct URL after release: https://parently-ai.com/sample. Signed-out sample first, Google beta secondary. The sample is hand-authored, not evidence of extraction accuracy.
+
+Synthetic cases: Grade 1 receipt requests birth certificate and proof of residence, no deadline, no verified upload, no offer. Duplicate receipt yields one action. Separate next-year Grade 2 opening is not an offer. Distinct Grade 2 offer corrected from Jan 12 to Jan 13, 2027 at 5 p.m. America/Chicago; one active deadline with correction evidence, Grade 1 unchanged. Compare correct/missed actions, time to first correct answer, and voluntary return against usual workflow for consenting adults only. Report aggregate denominators; no family records.
+
+Release gate: frontend build and typecheck, signed-out direct navigation at 320 and 390px, keyboard Tab/Enter/Space source disclosure, browser Back and homepage link, no auth redirect or AI call, no horizontal overflow. Do not invite users before these pass. AI coding agent used; browser and build validation pending.
+
+Research Dec 18: https://www.reddit.com/r/UKParenting/comments/1ym5gbt/how_many_emails_has_your_school_sent_you_this/ (Dec 16, 2026) describes important changes hidden in repeated subject lines. Deduplicate exact receipts, not distinct corrections. https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ supports keyboard-accessible source disclosure.
