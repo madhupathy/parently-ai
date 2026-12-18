@@ -1,18 +1,11 @@
 "use client"
 
 import { signIn } from "next-auth/react"
-import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
 import {
   Mail,
   Apple,
@@ -25,90 +18,10 @@ import {
   Bell,
 } from "lucide-react"
 
-/* ── Sample Digest Modal ──────────────────────────── */
-
-function SampleDigestModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  return (
-    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-w-lg max-h-[80vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <span>☕</span> Sample family brief — fictional example
-          </DialogTitle>
-        </DialogHeader>
-        <div className="space-y-4 text-base mt-2">
-          <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-3 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="destructive" className="text-xs">🔴 Action Required</Badge>
-              <span className="font-semibold">Child A · Example elementary school</span>
-            </div>
-            <p className="font-medium">Permission slip due Friday — Science Museum trip</p>
-            <p className="text-muted-foreground text-sm">
-              Return the signed permission slip and fee by Friday. Confirm details in the original teacher email. Source: example teacher email.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge className="text-xs bg-primary">📅 Event</Badge>
-              <span className="font-semibold">Child A · Example elementary school</span>
-            </div>
-            <p className="font-medium">Talent Show auditions — Wednesday 3:30 PM</p>
-            <p className="text-muted-foreground text-sm">
-              Auditions for the Spring Talent Show will be held in the gymnasium on Wednesday.
-              Students must sign up with their homeroom teacher by Tuesday.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-border/50 bg-muted/30 p-3 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs">ℹ️ Info</Badge>
-              <span className="font-semibold">Child B · Example school</span>
-            </div>
-            <p className="font-medium">Early dismissal Wednesday at 1:00 PM</p>
-            <p className="text-muted-foreground text-sm">
-              The example school will have early dismissal this Wednesday for teacher professional development.
-              After-school programs are canceled. Plan alternate pickup arrangements.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-accent/20 bg-accent/5 p-3 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="text-xs border-accent/40 text-accent">📝 Reminder</Badge>
-              <span className="font-semibold">Child B · Example school</span>
-            </div>
-            <p className="font-medium">Math olympiad registration closes Jan 20</p>
-            <p className="text-muted-foreground text-sm">
-              Students interested in the district Math Olympiad can register through the school portal.
-              Deadline is January 20th. Contact Mr. Thompson for details.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-border/40 bg-muted/20 p-3 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs">📄 Document</Badge>
-              <span className="font-semibold">Child A · Example elementary school</span>
-            </div>
-            <p className="font-medium">January Newsletter — Key dates inside</p>
-            <p className="text-muted-foreground text-sm">
-              The January newsletter was shared via Google Drive. Key dates: Jan 20 — No school (MLK Day),
-              Jan 27 — Report cards sent home, Feb 3 — Parent-teacher conferences.
-            </p>
-          </div>
-        </div>
-        <p className="text-xs text-muted-foreground text-center pt-2">
-          Fictional demonstration only. No real family data, account connection or AI request is used. Actual coverage depends on connected sources.
-        </p>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
 /* ── Page ──────────────────────────────────────────── */
 
 export default function LoginPage() {
   const appleEnabled = process.env.NEXT_PUBLIC_APPLE_AUTH_ENABLED === "true"
-  const [showSampleDigest, setShowSampleDigest] = useState(false)
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background via-background to-primary/5 flex flex-col">
@@ -129,9 +42,9 @@ export default function LoginPage() {
                 variant="ghost"
                 size="sm"
                 className="text-muted-foreground hover:text-foreground hidden sm:inline-flex"
-                onClick={() => setShowSampleDigest(true)}
+                asChild
               >
-                See a sample
+                <Link href="/sample">See a sample</Link>
               </Button>
               <Button
                 size="sm"
@@ -171,27 +84,17 @@ export default function LoginPage() {
             </div>
 
             {/* CTA */}
-            <div className="flex flex-wrap gap-3">
-              <Button
-                className="h-12 px-6 text-base font-semibold gap-2 shadow-lg shadow-primary/20"
-                size="lg"
-                onClick={() => signIn("google", { callbackUrl: "/dashboard", prompt: "select_account" })}
-              >
-                <Mail className="h-5 w-5" />
-                Join the Google beta
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild className="h-12 px-6 text-base font-semibold" size="lg">
+                <Link href="/sample">Explore the free sample</Link>
               </Button>
-              <Button
-                variant="outline"
-                className="h-12 px-6 text-base font-semibold gap-2"
-                size="lg"
-                onClick={() => setShowSampleDigest(true)}
-              >
-                Explore a sample — no login
+              <Button variant="outline" className="h-12 px-6 text-base font-semibold gap-2" size="lg"
+                onClick={() => signIn("google", { callbackUrl: "/dashboard", prompt: "select_account" })}>
+                <Mail className="h-5 w-5" /> Join the Google beta
               </Button>
             </div>
-
-            <p className="text-xs text-muted-foreground">
-              Invite-only beta. No credit card required to try the free allowance.
+            <p className="text-sm text-muted-foreground">
+              The fictional sample needs no account, payment, inbox connection or AI request.
             </p>
 
             {/* Feature pills */}
@@ -553,7 +456,6 @@ export default function LoginPage() {
         </div>
       </footer>
 
-      <SampleDigestModal open={showSampleDigest} onClose={() => setShowSampleDigest(false)} />
     </div>
   )
 }
