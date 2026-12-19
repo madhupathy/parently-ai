@@ -91,7 +91,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   pages: {
     signIn: "/",
   },
-  secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET || "dev-nextauth-secret",
+  secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
 })
 
 /**

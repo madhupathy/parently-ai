@@ -33,14 +33,14 @@ class TestSettings:
             s = Settings()
             assert s.cors_origins == ["http://localhost:3000", "https://parently.app"]
 
-    def test_default_nextauth_secret(self) -> None:
+    def test_no_default_nextauth_secret(self) -> None:
         with patch.dict(os.environ, {}, clear=False):
             env = os.environ.copy()
             env.pop("NEXTAUTH_SECRET", None)
             with patch.dict(os.environ, env, clear=True):
                 from config import Settings
                 s = Settings()
-                assert s.nextauth_secret == "dev-nextauth-secret"
+                assert s.nextauth_secret is None
 
     def test_gemini_defaults(self) -> None:
         from config import Settings

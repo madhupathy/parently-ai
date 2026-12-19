@@ -34,3 +34,17 @@ uploads/
 data/
 client_secrets.json
 token.json
+
+# Local secrets and private operator configuration
+*.env
+.envrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+client_secret*.json
+credentials*.json
+service-account*.json
+token*.json
+apps/backend/config/infra_costs.yaml

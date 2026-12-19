@@ -12,7 +12,7 @@ from fastapi import HTTPException
 from dependencies import _decode_jwt, check_digest_entitlement, get_current_user, verify_cron_secret
 
 
-SECRET = "test-secret-key-for-jwt"
+SECRET = "synthetic-test-only-key-not-for-deployment"
 
 
 def _mint_jwt(email: str = "test@example.com", name: str = "Test User", provider: str = "google", exp_offset: int = 3600) -> str:
@@ -50,11 +50,19 @@ class TestDecodeJWT:
 
     @patch("dependencies.get_settings")
     def test_wrong_secret_raises_401(self, mock_settings: MagicMock) -> None:
-        mock_settings.return_value.nextauth_secret = "wrong-secret"
+        mock_settings.return_value.nextauth_secret = "synthetic-wrong-test-only-key-not-for-deployment"
         token = _mint_jwt()
         with pytest.raises(HTTPException) as exc_info:
             _decode_jwt(token)
         assert exc_info.value.status_code == 401
+
+    @pytest.mark.parametrize("configured_secret", [None, "", "short", " " * 32])
+    @patch("dependencies.get_settings")
+    def test_missing_or_weak_secret_fails_closed(self, mock_settings: MagicMock, configured_secret) -> None:
+        mock_settings.return_value.nextauth_secret = configured_secret
+        with pytest.raises(HTTPException) as exc_info:
+            _decode_jwt(_mint_jwt())
+        assert exc_info.value.status_code == 503
 
     @patch("dependencies.get_settings")
     def test_malformed_token_raises_401(self, mock_settings: MagicMock) -> None:

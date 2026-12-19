@@ -11,7 +11,11 @@ async function mintBackendJWT(): Promise<string | null> {
   const session = await auth()
   if (!session?.user?.email) return null
 
-  const secret = new TextEncoder().encode(process.env.NEXTAUTH_SECRET || "dev-nextauth-secret")
+  const configuredSecret = process.env.NEXTAUTH_SECRET
+  if (!configuredSecret || configuredSecret.trim().length < 32) {
+    throw new Error("Backend authentication unavailable: configure NEXTAUTH_SECRET")
+  }
+  const secret = new TextEncoder().encode(configuredSecret)
 
   const token = await new SignJWT({
     email: session.user.email,

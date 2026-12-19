@@ -19,10 +19,14 @@ logger = logging.getLogger(__name__)
 def _decode_jwt(token: str) -> dict:
     """Decode a NextAuth HS256 JWT using the shared NEXTAUTH_SECRET."""
     settings = get_settings()
+    secret = settings.nextauth_secret
+    if not secret or len(secret.strip()) < 32:
+        logger.error("NEXTAUTH_SECRET must be configured with at least 32 characters")
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Authentication unavailable")
     try:
         payload = jwt.decode(
             token,
-            settings.nextauth_secret,
+            secret,
             algorithms=["HS256"],
             options={"verify_aud": False},
         )

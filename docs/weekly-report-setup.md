@@ -1,6 +1,6 @@
 # Weekly ops report — setup
 
-A GitHub Action runs every Monday at 09:00 UTC and emails `madhupathy@gmail.com` with:
+Scheduled runs are disabled. If an operator manually dispatches the workflow with a configured private `REPORT_RECIPIENT_EMAIL` secret, it emails:
 
 - User count + new users this week
 - Premium subscriber count
@@ -12,12 +12,12 @@ A GitHub Action runs every Monday at 09:00 UTC and emails `madhupathy@gmail.com`
 Files:
 
 - `apps/backend/scripts/weekly_report.py` — the script (also runnable locally with `--dry-run`)
-- `.github/workflows/weekly-report.yml` — the cron
+- `.github/workflows/weekly-report.yml` — manual-only workflow
 - `apps/backend/config/infra_costs.example.yaml` — copy to `infra_costs.yaml` and edit
 
 ## One-time setup
 
-1. **Copy the costs template into the real file** (not gitignored — you may want it tracked so the report stays reproducible):
+1. **Copy the costs template into the real file** (gitignored; never commit the private costs file):
 
    ```
    cp apps/backend/config/infra_costs.example.yaml apps/backend/config/infra_costs.yaml
@@ -33,9 +33,9 @@ Files:
    | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Whatever provider you use for digest delivery — same creds work |
    | `SMTP_FROM` | e.g. `ops@parently-ai.com` |
    | `SMTP_SECURE` | `true` or `false` matching your provider |
-   | `NEXTAUTH_SECRET` | Backend already requires this for config import; any non-empty value works for the script |
+   | `REPORT_RECIPIENT_EMAIL` | Private operator email; do not put it in the workflow source |
 
-3. **Test it manually** before relying on the cron:
+3. **Test it manually** only if reporting is needed:
 
    ```
    gh workflow run weekly-report.yml

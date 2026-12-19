@@ -6,7 +6,7 @@
 
 ---
 
-> **Status: invite-only beta.** Parently uses Google's `gmail.readonly` and `drive.readonly` scopes, which are "restricted" under Google's API policy. The app is in OAuth "testing" mode (≤100 test users) and not yet verified, so signing in shows Google's "unverified app" warning — click **Advanced → Continue** to proceed. To request beta access, email `madhupathy@gmail.com`. See [`docs/security-gmail.md`](docs/security-gmail.md) for why and what the longer-term verification path looks like.
+> **Status: maintenance paused.** Parently AI is no longer under active development. No new beta enrollment is planned. See [`docs/security-gmail.md`](docs/security-gmail.md) for historical OAuth context.
 
 ## The Problem
 
@@ -130,7 +130,7 @@ Neon Postgres (pgvector)
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `BACKEND_DATABASE_URL` | Yes | `sqlite:///./parently.db` (dev) or Neon Postgres URI (prod) |
-| `NEXTAUTH_SECRET` | Yes | Must exactly match the frontend value — generate with `openssl rand -hex 32` |
+| `NEXTAUTH_SECRET` | Yes | At least 32 characters, must match the frontend value — generate with `openssl rand -hex 32` |
 | `GEMINI_API_KEY` | Yes | Primary LLM — [aistudio.google.com](https://aistudio.google.com/app/apikey) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Yes | Google OAuth for Gmail token refresh |
 | `STRIPE_SECRET_KEY` | Yes | Stripe billing |
@@ -253,3 +253,7 @@ parently/
 6. All CI checks (lint, type-check, migration safety, tests) must pass before merge.
 
 Bug reports and feature requests are welcome via GitHub Issues. For security disclosures, email support@parently-ai.com directly.
+
+### Repository security
+
+Keep deployment credentials in the hosting provider's private environment or GitHub Actions secrets. Set a unique shared `NEXTAUTH_SECRET` (at least 32 characters) for both services. Never commit populated environment files, OAuth credentials, private keys, or operator configuration. The committed example files contain empty credential fields. If a credential was ever exposed, revoke or rotate it with its provider; removing a file does not erase Git history.

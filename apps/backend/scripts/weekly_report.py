@@ -189,6 +189,11 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="print to stdout instead of sending email")
     args = parser.parse_args()
 
+    recipient = os.getenv("REPORT_RECIPIENT_EMAIL")
+    if not args.dry_run and not recipient:
+        logger.error("REPORT_RECIPIENT_EMAIL must be configured; report not generated")
+        return 1
+
     metrics = _collect_metrics()
     infra = _load_infra_costs()
     report = _build_report(metrics, infra)
@@ -198,14 +203,8 @@ def main() -> int:
         print(report["text"])
         return 0
 
-    recipient = os.getenv("REPORT_RECIPIENT_EMAIL")
-    if not recipient:
-        logger.error("REPORT_RECIPIENT_EMAIL not set; printing instead")
-        print(report["text"])
-        return 1
-
     asyncio.run(_send_email(subject, report["html"], report["text"], recipient))
-    logger.info("weekly report sent to %s", recipient)
+    logger.info("weekly report sent")
     return 0
 
 

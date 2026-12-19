@@ -64,7 +64,7 @@ class Settings:
     frontend_app_url: str = field(default_factory=lambda: os.getenv("FRONTEND_APP_URL", "http://localhost:3000"))
 
     # JWT / Auth
-    nextauth_secret: str = field(default_factory=lambda: os.getenv("NEXTAUTH_SECRET", "dev-nextauth-secret"))
+    nextauth_secret: Optional[str] = field(default_factory=lambda: os.getenv("NEXTAUTH_SECRET"))
 
     # CORS
     allowed_origins: str = field(default_factory=lambda: os.getenv("ALLOWED_ORIGINS", "*"))

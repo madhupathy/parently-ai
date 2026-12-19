@@ -1,9 +1,7 @@
 name: Weekly ops report
 
 on:
-  schedule:
-    # 09:00 UTC every Monday
-    - cron: "0 9 * * 1"
+  # Scheduled runs disabled; manual dispatch only.
   workflow_dispatch:
 
 jobs:
@@ -35,7 +33,6 @@ jobs:
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
           SMTP_FROM_NAME: Parently Ops
           SMTP_SECURE: ${{ secrets.SMTP_SECURE }}
-          REPORT_RECIPIENT_EMAIL: madhupathy@gmail.com
+          REPORT_RECIPIENT_EMAIL: ${{ secrets.REPORT_RECIPIENT_EMAIL }}
           INFRA_COSTS_YAML: config/infra_costs.yaml
-          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
         run: python scripts/weekly_report.py
